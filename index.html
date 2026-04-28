@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lobna Store | متجر لبنى للأزياء النسائية</title>
+<meta name="description" content="متجر لبنى للأزياء النسائية - أحدث الموديلات بخامات فاخرة وأسعار مناسبة. توصيل لجميع محافظات مصر ودفع عند الاستلام.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --rose:#C8727A;--rose-light:#F5E6E8;--rose-dark:#8B4A50;
+  --cream:#FAF7F2;--dark:#1A1210;--gold:#C9A96E;
+  --text:#3D2B2D;--muted:#8A7070;
+}
+body{font-family:'Cairo',sans-serif;background:var(--cream);color:var(--text);direction:rtl;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:100;background:rgba(250,247,242,0.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(200,114,122,0.15);padding:0 2rem}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--rose-dark);letter-spacing:.02em;text-decoration:none}
+.logo span{color:var(--gold);font-style:italic}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{text-decoration:none;color:var(--text);font-size:.9rem;transition:color .2s}
+.nav-links a:hover{color:var(--rose)}
+.nav-icons{display:flex;gap:1rem;align-items:center}
+.nav-icons button{background:none;border:none;cursor:pointer;font-size:1.1rem;color:var(--text)}
+.cart-btn{background:var(--rose)!important;color:white!important;padding:.45rem 1.1rem;border-radius:30px;font-family:'Cairo',sans-serif;font-size:.85rem;font-weight:600;border:none;cursor:pointer}
+
+/* HERO */
+.hero{margin-top:64px;min-height:88vh;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden}
+.hero-text{display:flex;flex-direction:column;justify-content:center;padding:5rem 3rem 5rem 2rem}
+.hero-tag{font-size:.78rem;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;margin-bottom:1rem;font-weight:600}
+.hero-title{font-family:'Playfair Display',serif;font-size:3.6rem;line-height:1.1;margin-bottom:1.5rem;color:var(--dark)}
+.hero-title em{color:var(--rose);font-style:italic}
+.hero-desc{font-size:1rem;color:var(--muted);line-height:1.8;margin-bottom:2.5rem}
+.hero-ctas{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{background:var(--rose);color:white;border:none;padding:.9rem 2.2rem;border-radius:40px;font-family:'Cairo',sans-serif;font-size:.95rem;font-weight:600;cursor:pointer;transition:all .3s}
+.btn-primary:hover{background:var(--rose-dark);transform:translateY(-2px);box-shadow:0 8px 20px rgba(200,114,122,.35)}
+.btn-outline{background:transparent;color:var(--rose);border:1.5px solid var(--rose);padding:.9rem 2.2rem;border-radius:40px;font-family:'Cairo',sans-serif;font-size:.95rem;font-weight:600;cursor:pointer;transition:all .3s}
+.btn-outline:hover{background:var(--rose-light)}
+.hero-visual{position:relative;overflow:hidden;background:#F0E4E6}
+.hero-visual img{width:100%;height:100%;object-fit:cover;object-position:top}
+.hero-badge{position:absolute;bottom:2.5rem;right:2.5rem;background:white;border-radius:20px;padding:.9rem 1.4rem;box-shadow:0 8px 30px rgba(0,0,0,.12);text-align:center}
+.badge-num{font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--rose);font-weight:700;line-height:1}
+.badge-lbl{font-size:.72rem;color:var(--muted);margin-top:4px}
+.hero-badge2{position:absolute;top:2rem;left:2rem;background:var(--dark);border-radius:14px;padding:.7rem 1rem;display:flex;align-items:center;gap:.6rem}
+.badge2-dot{width:8px;height:8px;border-radius:50%;background:#4CAF50;animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.badge2-txt{font-size:.76rem;color:white}
+
+/* MARQUEE */
+.marquee-strip{background:var(--rose);padding:.65rem 0;overflow:hidden;white-space:nowrap}
+.marquee-inner{display:inline-block;animation:marquee 22s linear infinite}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.marquee-item{display:inline-block;margin:0 1.8rem;font-size:.78rem;color:white;letter-spacing:.15em;font-weight:600}
+.marquee-dot{display:inline-block;width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.5);margin:0 .8rem;vertical-align:middle}
+
+/* SECTIONS */
+.section{padding:4.5rem 2rem;max-width:1200px;margin:0 auto}
+.section-header{text-align:center;margin-bottom:2.5rem}
+.section-tag{font-size:.76rem;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;font-weight:600;margin-bottom:.4rem}
+.section-title{font-family:'Playfair Display',serif;font-size:2.3rem;color:var(--dark)}
+
+/* CATEGORIES */
+.cats-section{background:white;padding:4rem 2rem}
+.cats{max-width:1200px;margin:2.5rem auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.cat-card{border-radius:18px;overflow:hidden;cursor:pointer;transition:transform .3s;position:relative;aspect-ratio:3/4}
+.cat-card:hover{transform:translateY(-5px)}
+.cat-card img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s}
+.cat-card:hover img{transform:scale(1.07)}
+.cat-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(26,18,16,.65) 0%,transparent 50%);display:flex;align-items:flex-end;padding:1.2rem}
+.cat-info{color:white}
+.cat-name{font-size:1rem;font-weight:600;margin-bottom:3px}
+.cat-count{font-size:.75rem;opacity:.8}
+
+/* PRODUCTS */
+.products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.prod-card{background:white;border-radius:20px;overflow:hidden;transition:box-shadow .3s;cursor:pointer;position:relative}
+.prod-card:hover{box-shadow:0 16px 40px rgba(200,114,122,.18)}
+.prod-img{aspect-ratio:3/4;position:relative;overflow:hidden;background:#F0E4E6}
+.prod-img img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s}
+.prod-card:hover .prod-img img{transform:scale(1.05)}
+.prod-badge-new{position:absolute;top:.9rem;right:.9rem;background:var(--rose);color:white;font-size:.68rem;padding:4px 10px;border-radius:20px;font-weight:600;z-index:2}
+.prod-badge-sale{position:absolute;top:.9rem;right:.9rem;background:var(--gold);color:white;font-size:.68rem;padding:4px 10px;border-radius:20px;font-weight:600;z-index:2}
+.prod-wishlist{position:absolute;top:.9rem;left:.9rem;background:white;border:none;border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:.95rem;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.1);transition:all .2s;z-index:2}
+.prod-wishlist:hover{transform:scale(1.1)}
+.prod-info{padding:1.1rem}
+.prod-name{font-size:.95rem;font-weight:600;margin-bottom:3px;color:var(--dark)}
+.prod-material{font-size:.76rem;color:var(--muted);margin-bottom:.8rem}
+.prod-footer{display:flex;align-items:center;justify-content:space-between}
+.prod-price{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--rose);font-weight:700}
+.prod-price-old{font-size:.78rem;color:var(--muted);text-decoration:line-through;margin-right:5px}
+.prod-add{background:var(--dark);color:white;border:none;border-radius:30px;padding:.45rem 1rem;font-family:'Cairo',sans-serif;font-size:.78rem;cursor:pointer;transition:all .2s}
+.prod-add:hover{background:var(--rose)}
+
+/* OFFER BANNER */
+.offer-banner{background:var(--dark);color:white;padding:4.5rem 2rem;text-align:center;position:relative;overflow:hidden}
+.offer-banner::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(200,114,122,.22),transparent 60%)}
+.offer-title{font-family:'Playfair Display',serif;font-size:2.8rem;margin-bottom:.8rem;position:relative}
+.offer-title em{color:var(--gold)}
+.offer-sub{color:rgba(255,255,255,.65);font-size:.95rem;margin-bottom:2rem;position:relative}
+.timer{display:flex;gap:1.3rem;justify-content:center;margin-bottom:2.2rem;position:relative}
+.timer-block{background:rgba(255,255,255,.1);border-radius:12px;padding:.9rem 1.3rem;text-align:center;min-width:74px}
+.timer-num{font-family:'Playfair Display',serif;font-size:2rem;color:var(--gold);line-height:1}
+.timer-lbl{font-size:.68rem;color:rgba(255,255,255,.5);margin-top:4px;letter-spacing:.1em}
+
+/* TRUST */
+.trust-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;padding:3.5rem 2rem;max-width:1200px;margin:0 auto}
+.trust-item{text-align:center}
+.trust-icon{font-size:2rem;margin-bottom:.7rem}
+.trust-title{font-size:.92rem;font-weight:600;color:var(--dark);margin-bottom:3px}
+.trust-desc{font-size:.78rem;color:var(--muted);line-height:1.5}
+
+/* TESTIMONIALS */
+.testi-section{background:var(--rose-light);padding:4.5rem 2rem}
+.testi-grid{max-width:1200px;margin:2.5rem auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.testi-card{background:white;border-radius:18px;padding:1.6rem}
+.testi-stars{color:var(--gold);font-size:1rem;margin-bottom:.9rem}
+.testi-text{font-size:.86rem;color:var(--text);line-height:1.8;margin-bottom:1.1rem;font-style:italic}
+.testi-author{display:flex;align-items:center;gap:.8rem}
+.testi-avatar{width:36px;height:36px;border-radius:50%;background:var(--rose);display:flex;align-items:center;justify-content:center;color:white;font-size:.85rem;font-weight:600}
+.testi-name{font-size:.86rem;font-weight:600;color:var(--dark)}
+.testi-city{font-size:.72rem;color:var(--muted)}
+
+/* FOOTER */
+footer{background:var(--dark);color:white;padding:3.5rem 2rem 2rem}
+.footer-inner{max-width:1200px;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2.5rem;margin-bottom:2.5rem}
+.footer-logo{font-family:'Playfair Display',serif;font-size:1.7rem;color:white;margin-bottom:.9rem}
+.footer-logo span{color:var(--gold);font-style:italic}
+.footer-desc{font-size:.83rem;color:rgba(255,255,255,.5);line-height:1.8;margin-bottom:1.4rem}
+.footer-social{display:flex;gap:.7rem}
+.social-btn{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:.85rem;cursor:pointer;transition:background .2s;text-decoration:none;color:white}
+.social-btn:hover{background:var(--rose)}
+.footer-heading{font-size:.8rem;font-weight:600;letter-spacing:.1em;color:rgba(255,255,255,.35);text-transform:uppercase;margin-bottom:1rem}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:.65rem}
+.footer-links a{text-decoration:none;color:rgba(255,255,255,.6);font-size:.83rem;transition:color .2s}
+.footer-links a:hover{color:var(--gold)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:1.4rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-copy{font-size:.76rem;color:rgba(255,255,255,.3)}
+.payment-icons{display:flex;gap:.5rem;flex-wrap:wrap}
+.pay-badge{background:rgba(255,255,255,.1);border-radius:6px;padding:3px 7px;font-size:.68rem;color:rgba(255,255,255,.55)}
+
+/* WHATSAPP */
+.wa-btn{position:fixed;bottom:1.8rem;left:1.8rem;background:#25D366;color:white;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:0 6px 20px rgba(37,211,102,.4);z-index:200;text-decoration:none;animation:wa-pulse 2.5s infinite}
+@keyframes wa-pulse{0%,100%{box-shadow:0 6px 20px rgba(37,211,102,.4)}50%{box-shadow:0 6px 32px rgba(37,211,102,.7)}}
+
+/* ANIMATIONS */
+.fade-up{opacity:0;transform:translateY(28px);transition:all .65s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+
+/* MOBILE */
+@media(max-width:768px){
+  .hero{grid-template-columns:1fr}
+  .hero-visual{height:360px;min-height:unset}
+  .hero-text{padding:3rem 1.5rem}
+  .hero-title{font-size:2.4rem}
+  .cats{grid-template-columns:repeat(2,1fr)}
+  .products-grid{grid-template-columns:repeat(2,1fr);gap:1rem}
+  .trust-bar{grid-template-columns:repeat(2,1fr)}
+  .testi-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .nav-links{display:none}
+  .hero-badge{bottom:1rem;right:1rem}
+  .hero-badge2{top:1rem;left:1rem}
+  .offer-title{font-size:2rem}
+}
+@media(max-width:480px){
+  .products-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .timer{gap:.8rem}
+  .timer-block{min-width:60px;padding:.7rem 1rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">Lobna <span>Store</span></a>
+    <ul class="nav-links">
+      <li><a href="#">الرئيسية</a></li>
+      <li><a href="#categories">التشكيلات</a></li>
+      <li><a href="#offers">العروض</a></li>
+      <li><a href="#reviews">آراء العملاء</a></li>
+      <li><a href="#footer">تواصل معنا</a></li>
+    </ul>
+    <div class="nav-icons">
+      <button title="بحث">🔍</button>
+      <button title="المفضلة">♡</button>
+      <button class="cart-btn" id="cartBtn">🛒 السلة (0)</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-text fade-up">
+    <div class="hero-tag">✦ تشكيلة ربيع وصيف 2025</div>
+    <h1 class="hero-title">أناقتك<br>تبدأ من<br><em>هنا</em></h1>
+    <p class="hero-desc">اكتشفي أحدث صيحات الموضة النسائية — أوفرول، تراكسوت، عبايات وأزياء كاجوال بتصاميم حصرية تناسب المرأة العصرية.</p>
+    <div class="hero-ctas">
+      <button class="btn-primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">تسوقي الآن ←</button>
+      <button class="btn-outline" onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})">شاهدي التشكيلة</button>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <!-- ضعي صورة المنتج الرئيسية هنا -->
+    <img src="images/hero.jpg" alt="Lobna Store - تشكيلة الموسم" onerror="this.style.background='linear-gradient(135deg,#F5E6E8,#DEB8BC)';this.alt=''">
+    <div class="hero-badge">
+      <div class="badge-num">+500</div>
+      <div class="badge-lbl">عميلة سعيدة</div>
+    </div>
+    <div class="hero-badge2">
+      <div class="badge2-dot"></div>
+      <div class="badge2-txt">توصيل لجميع المحافظات</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MARQUEE ===== -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span class="marquee-item">✦ أوفرول فاخر</span><span class="marquee-dot"></span>
+    <span class="marquee-item">✦ تراكسوت رياضي</span><span class="marquee-dot"></span>
+    <span class="marquee-item">✦ عبايات مميزة</span><span class="marquee-dot"></span>
+    <span class="marquee-item">✦ قمصان ملونة</span><span class="marquee-dot"></span>
+    <span class="marquee-item">✦ أسعار مناسبة</span><span class="marquee-dot"></span>
+    <span class="marquee-item">✦ شحن سريع</span><span class="marquee-dot"></span>
+    <span class="marquee-item">✦ دفع عند الاستلام</span><span class="marquee-dot"></span>
+    <span class="marquee-item">✦ إرجاع مجاني 14 يوم</span><span class="marquee-dot"></span>
+    <span class="marquee-item">✦ أوفرول فاخر</span><span class="marquee-dot"></span>
+    <span class="marquee-item">✦ تراكسوت رياضي</span><span class="marquee-dot"></span>
+    <span class="marquee-item">✦ عبايات مميزة</span><span class="marquee-dot"></span>
+    <span class="marquee-item">✦ قمصان ملونة</span><span class="marquee-dot"></span>
+    <span class="marquee-item">✦ أسعار مناسبة</span><span class="marquee-dot"></span>
+    <span class="marquee-item">✦ شحن سريع</span><span class="marquee-dot"></span>
+    <span class="marquee-item">✦ دفع عند الاستلام</span><span class="marquee-dot"></span>
+    <span class="marquee-item">✦ إرجاع مجاني 14 يوم</span><span class="marquee-dot"></span>
+  </div>
+</div>
+
+<!-- ===== CATEGORIES ===== -->
+<div class="cats-section fade-up" id="categories">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="section-header">
+      <div class="section-tag">✦ تسوقي حسب الفئة</div>
+      <h2 class="section-title">التشكيلات</h2>
+    </div>
+    <div class="cats">
+      <div class="cat-card">
+        <!-- صورة فئة الأوفرول: images/cat-overall.jpg -->
+        <img src="images/cat-overall.jpg" alt="الأوفرول" onerror="this.style.background='linear-gradient(160deg,#E8C4C8,#C8959A)';this.style.minHeight='200px'">
+        <div class="cat-overlay"><div class="cat-info"><div class="cat-name">الأوفرول</div><div class="cat-count">+30 منتج</div></div></div>
+      </div>
+      <div class="cat-card">
+        <!-- صورة فئة التراكسوت: images/cat-tracksuit.jpg -->
+        <img src="images/cat-tracksuit.jpg" alt="التراكسوت" onerror="this.style.background='linear-gradient(160deg,#C4CADC,#8A95B8)';this.style.minHeight='200px'">
+        <div class="cat-overlay"><div class="cat-info"><div class="cat-name">التراكسوت</div><div class="cat-count">+25 منتج</div></div></div>
+      </div>
+      <div class="cat-card">
+        <!-- صورة فئة العبايات: images/cat-abaya.jpg -->
+        <img src="images/cat-abaya.jpg" alt="العبايات" onerror="this.style.background='linear-gradient(160deg,#C4DCC4,#8AB88A)';this.style.minHeight='200px'">
+        <div class="cat-overlay"><div class="cat-info"><div class="cat-name">العبايات</div><div class="cat-count">+40 منتج</div></div></div>
+      </div>
+      <div class="cat-card">
+        <!-- صورة فئة القمصان: images/cat-shirts.jpg -->
+        <img src="images/cat-shirts.jpg" alt="القمصان" onerror="this.style.background='linear-gradient(160deg,#DCC4C4,#B88A8A)';this.style.minHeight='200px'">
+        <div class="cat-overlay"><div class="cat-info"><div class="cat-name">القمصان</div><div class="cat-count">+60 منتج</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PRODUCTS ===== -->
+<div class="section fade-up" id="products">
+  <div class="section-header">
+    <div class="section-tag">✦ الأكثر مبيعاً</div>
+    <h2 class="section-title">منتجات مميزة</h2>
+  </div>
+  <div class="products-grid">
+
+    <div class="prod-card">
+      <div class="prod-img">
+        <img src="images/prod-1.jpg" alt="أوفرول بيج" onerror="this.parentElement.style.background='linear-gradient(150deg,#F5E6E8,#E8C4C8)'">
+        <span class="prod-badge-new">جديد</span>
+        <button class="prod-wishlist" onclick="toggleWish(this)">♡</button>
+      </div>
+      <div class="prod-info">
+        <div class="prod-name">أوفرول كاجوال بيج</div>
+        <div class="prod-material">قماش كريب خفيف · حزام خصر · مقاسات S–XXL</div>
+        <div class="prod-footer">
+          <div class="prod-price">٨٩٥ جنيه</div>
+          <button class="prod-add" onclick="addToCart(this)">أضف للسلة</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img">
+        <img src="images/prod-2.jpg" alt="تراكسوت عنابي" onerror="this.parentElement.style.background='linear-gradient(150deg,#E8E6F5,#C4C0E8)'">
+        <span class="prod-badge-sale">خصم 20%</span>
+        <button class="prod-wishlist" onclick="toggleWish(this)">♡</button>
+      </div>
+      <div class="prod-info">
+        <div class="prod-name">تراكسوت رياضي عنابي</div>
+        <div class="prod-material">قماش رياضي فاخر · طقم كامل · ٣ ألوان</div>
+        <div class="prod-footer">
+          <div><span class="prod-price-old">٧٥٠ جنيه</span><span class="prod-price">٦٠٠ جنيه</span></div>
+          <button class="prod-add" onclick="addToCart(this)">أضف للسلة</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img">
+        <img src="images/prod-3.jpg" alt="طقم لينن زيتي" onerror="this.parentElement.style.background='linear-gradient(150deg,#F5F0E6,#E8D8B0)'">
+        <button class="prod-wishlist" onclick="toggleWish(this)">♡</button>
+      </div>
+      <div class="prod-info">
+        <div class="prod-name">طقم لينن زيتي داكن</div>
+        <div class="prod-material">لينن طبيعي ناعم · حزام خصر · قطعتين</div>
+        <div class="prod-footer">
+          <div class="prod-price">٩٥٠ جنيه</div>
+          <button class="prod-add" onclick="addToCart(this)">أضف للسلة</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img">
+        <img src="images/prod-4.jpg" alt="عباية خضراء" onerror="this.parentElement.style.background='linear-gradient(150deg,#E6F5E8,#B0D8B4)'">
+        <span class="prod-badge-new">جديد</span>
+        <button class="prod-wishlist" onclick="toggleWish(this)">♡</button>
+      </div>
+      <div class="prod-info">
+        <div class="prod-name">عباية كاجوال خضراء بخطوط</div>
+        <div class="prod-material">قماش خفيف · تصميم عصري · مقاسات كبيرة</div>
+        <div class="prod-footer">
+          <div class="prod-price">١١٠٠ جنيه</div>
+          <button class="prod-add" onclick="addToCart(this)">أضف للسلة</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img">
+        <img src="images/prod-5.jpg" alt="قميص ملون" onerror="this.parentElement.style.background='linear-gradient(150deg,#F5E6F0,#E8B0D0)'">
+        <span class="prod-badge-sale">خصم 15%</span>
+        <button class="prod-wishlist" onclick="toggleWish(this)">♡</button>
+      </div>
+      <div class="prod-info">
+        <div class="prod-name">قميص أوفرسايز ملون</div>
+        <div class="prod-material">قطن مصري ناعم · ١٠ ألوان متاحة</div>
+        <div class="prod-footer">
+          <div><span class="prod-price-old">٣٥٠ جنيه</span><span class="prod-price">٢٩٨ جنيه</span></div>
+          <button class="prod-add" onclick="addToCart(this)">أضف للسلة</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img">
+        <img src="images/prod-6.jpg" alt="أوفرول كريم" onerror="this.parentElement.style.background='linear-gradient(150deg,#E6EEF5,#B0C8E8)'">
+        <button class="prod-wishlist" onclick="toggleWish(this)">♡</button>
+      </div>
+      <div class="prod-info">
+        <div class="prod-name">أوفرول كريم واسع</div>
+        <div class="prod-material">خامة فاخرة مريحة · مناسب للسفر</div>
+        <div class="prod-footer">
+          <div class="prod-price">٨٥٠ جنيه</div>
+          <button class="prod-add" onclick="addToCart(this)">أضف للسلة</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== OFFER BANNER ===== -->
+<div class="offer-banner fade-up" id="offers">
+  <div class="offer-title">عروض <em>الموسم</em> المميزة</div>
+  <div class="offer-sub">خصومات حتى 50% على تشكيلات مختارة — العرض لفترة محدودة</div>
+  <div class="timer">
+    <div class="timer-block"><div class="timer-num" id="td">02</div><div class="timer-lbl">يوم</div></div>
+    <div class="timer-block"><div class="timer-num" id="th">14</div><div class="timer-lbl">ساعة</div></div>
+    <div class="timer-block"><div class="timer-num" id="tm">35</div><div class="timer-lbl">دقيقة</div></div>
+    <div class="timer-block"><div class="timer-num" id="ts">00</div><div class="timer-lbl">ثانية</div></div>
+  </div>
+  <button class="btn-primary" style="font-size:1rem;padding:.9rem 2.3rem" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">تسوقي العروض ←</button>
+</div>
+
+<!-- ===== TRUST ===== -->
+<div class="trust-bar fade-up">
+  <div class="trust-item"><div class="trust-icon">🚚</div><div class="trust-title">توصيل سريع</div><div class="trust-desc">لجميع محافظات مصر خلال 2–4 أيام</div></div>
+  <div class="trust-item"><div class="trust-icon">💳</div><div class="trust-title">دفع عند الاستلام</div><div class="trust-desc">ادفعي وأنتِ راضية بعد استلام طلبك</div></div>
+  <div class="trust-item"><div class="trust-icon">↩️</div><div class="trust-title">إرجاع مجاني</div><div class="trust-desc">إرجاع سهل خلال 14 يوم بدون رسوم</div></div>
+  <div class="trust-item"><div class="trust-icon">💬</div><div class="trust-title">خدمة عملاء</div><div class="trust-desc">متاحة على واتساب طوال اليوم</div></div>
+</div>
+
+<!-- ===== REVIEWS ===== -->
+<div class="testi-section fade-up" id="reviews">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="section-header">
+      <div class="section-tag">✦ آراء عملائنا</div>
+      <h2 class="section-title">قالوا عن لبنى ستور</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"الأوفرول البيج جاتلي حلو جداً، القماش فاخر ومريح جداً في الصيف. هبعت لأصحابي!"</p>
+        <div class="testi-author"><div class="testi-avatar">ن</div><div><div class="testi-name">نور أحمد</div><div class="testi-city">القاهرة</div></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"التراكسوت العنابي أحلى من الصور! الخامة ممتازة والتوصيل وصل في يومين بالظبط."</p>
+        <div class="testi-author"><div class="testi-avatar">س</div><div><div class="testi-name">سارة محمود</div><div class="testi-city">الإسكندرية</div></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"اشتريت القميص الملون وعجبني جداً، الألوان كلها جميلة. سعر كويس وجودة عالية."</p>
+        <div class="testi-author"><div class="testi-avatar">م</div><div><div class="testi-name">منى حسين</div><div class="testi-city">الجيزة</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer id="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Lobna <span>Store</span></div>
+        <p class="footer-desc">متجر أزياء نسائية متخصص في تقديم أحدث الموديلات بخامات فاخرة وأسعار تناسب كل الأذواق.</p>
+        <div class="footer-social">
+          <a class="social-btn" href="https://facebook.com" target="_blank">f</a>
+          <a class="social-btn" href="https://instagram.com" target="_blank">in</a>
+          <a class="social-btn" href="https://tiktok.com" target="_blank">tt</a>
+          <a class="social-btn" href="https://wa.me/201000000000" target="_blank">wa</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-heading">روابط سريعة</div>
+        <ul class="footer-links">
+          <li><a href="#">الرئيسية</a></li>
+          <li><a href="#categories">التشكيلات</a></li>
+          <li><a href="#offers">العروض</a></li>
+          <li><a href="#products">الجديد</a></li>
+          <li><a href="#reviews">من نحن</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">خدمة العملاء</div>
+        <ul class="footer-links">
+          <li><a href="#">سياسة الإرجاع</a></li>
+          <li><a href="#">تتبع الطلب</a></li>
+          <li><a href="#">دليل المقاسات</a></li>
+          <li><a href="#">الأسئلة الشائعة</a></li>
+          <li><a href="#">تواصل معنا</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">تواصلي معنا</div>
+        <ul class="footer-links">
+          <li><a href="https://wa.me/201000000000">📱 واتساب</a></li>
+          <li><a href="mailto:info@lobnastore.com">📧 البريد الإلكتروني</a></li>
+          <li><a href="#">📍 القاهرة، مصر</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Lobna Store — جميع الحقوق محفوظة</div>
+      <div class="payment-icons">
+        <span class="pay-badge">VISA</span>
+        <span class="pay-badge">Mastercard</span>
+        <span class="pay-badge">Fawry</span>
+        <span class="pay-badge">COD</span>
+        <span class="pay-badge">Vodafone Cash</span>
+        <span class="pay-badge">InstaPay</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp -->
+<a class="wa-btn" href="https://wa.me/201000000000" target="_blank" title="تواصلي معنا على واتساب">💬</a>
+
+<script>
+// ===== COUNTDOWN TIMER =====
+const timerEnd = new Date();
+timerEnd.setDate(timerEnd.getDate() + 2);
+timerEnd.setHours(14, 35, 0, 0);
+function updateTimer() {
+  const diff = timerEnd - new Date();
+  if (diff < 0) return;
+  const pad = n => String(Math.floor(n)).padStart(2, '0');
+  document.getElementById('td').textContent = pad(diff / 86400000);
+  document.getElementById('th').textContent = pad((diff % 86400000) / 3600000);
+  document.getElementById('tm').textContent = pad((diff % 3600000) / 60000);
+  document.getElementById('ts').textContent = pad((diff % 60000) / 1000);
+}
+setInterval(updateTimer, 1000);
+updateTimer();
+
+// ===== CART =====
+let cartCount = 0;
+function addToCart(btn) {
+  cartCount++;
+  document.getElementById('cartBtn').textContent = '🛒 السلة (' + cartCount + ')';
+  const orig = btn.textContent;
+  btn.textContent = '✓ تمت الإضافة';
+  btn.style.background = '#2ecc71';
+  setTimeout(() => { btn.textContent = orig; btn.style.background = ''; }, 1800);
+}
+
+// ===== WISHLIST =====
+function toggleWish(btn) {
+  const active = btn.textContent === '♥';
+  btn.textContent = active ? '♡' : '♥';
+  btn.style.color = active ? '' : '#C8727A';
+}
+
+// ===== SCROLL FADE =====
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach(el => {
+  obs.observe(el);
+  if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('visible');
+});
+</script>
+</body>
+</html>
